@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Greek for Kids 🏛️</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --card-bg: rgba(255,255,255,0.93); --purple: #764ba2; --dark-purple: #4527A0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #667eea 0%, #764ba2 60%, #f093fb 100%);
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 12px 10px 24px;
+    overflow-x: hidden;
+  }
+
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite alternate; }
+  @keyframes twinkle { 0%{opacity:.2;transform:scale(1)} 100%{opacity:.8;transform:scale(1.4)} }
+
+  .header { z-index: 1; text-align: center; margin-bottom: 10px; }
+  .header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.6rem, 6vw, 3rem);
+    color: white; text-shadow: 0 3px 12px rgba(0,0,0,.3); letter-spacing: 1px;
+  }
+  .header .subtitle { font-size: .9rem; color: rgba(255,255,255,.88); font-weight: 700; margin-top: 2px; }
+
+  /* ── HAMBURGER ── */
+  .menu-bar {
+    z-index: 10; width: 100%; max-width: 500px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .hamburger-btn {
+    background: rgba(255,255,255,.25); border: 2.5px solid rgba(255,255,255,.5);
+    border-radius: 14px; width: 52px; height: 52px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px; cursor: pointer; flex-shrink: 0;
+    transition: all .25s ease; backdrop-filter: blur(10px);
+    touch-action: manipulation;
+  }
+  .hamburger-btn:active { transform: scale(.92); }
+  .hamburger-btn.open { background: white; }
+  .hamburger-btn span {
+    display: block; width: 22px; height: 2.5px; background: white;
+    border-radius: 3px; transition: all .3s ease; transform-origin: center;
+  }
+  .hamburger-btn.open span { background: var(--purple); }
+  .hamburger-btn.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .hamburger-btn.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger-btn.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .current-cat-badge {
+    background: rgba(255,255,255,.25); border: 2.5px solid rgba(255,255,255,.5);
+    border-radius: 50px; padding: 10px 20px;
+    font-family: 'Fredoka One', cursive; font-size: clamp(.95rem,4vw,1.15rem);
+    color: white; backdrop-filter: blur(10px);
+    flex: 1; text-align: center; cursor: pointer;
+    transition: all .25s ease; touch-action: manipulation;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .current-cat-badge:active { transform: scale(.97); }
+  .menu-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45);
+    z-index: 50; opacity: 0; pointer-events: none;
+    transition: opacity .3s ease; backdrop-filter: blur(4px);
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: all; }
+  .menu-panel {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: white; border-radius: 0 0 28px 28px;
+    z-index: 60; padding: 20px 16px 24px;
+    transform: translateY(-110%);
+    transition: transform .35s cubic-bezier(.34,1.3,.64,1);
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    max-height: 80vh; overflow-y: auto;
+  }
+  .menu-panel.open { transform: translateY(0); }
+  .menu-panel h2 {
+    font-family: 'Fredoka One', cursive; color: var(--dark-purple);
+    font-size: 1.3rem; margin-bottom: 16px; text-align: center;
+  }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .menu-item {
+    background: #f3f0ff; border: 2.5px solid transparent;
+    border-radius: 16px; padding: 14px 10px;
+    font-family: 'Fredoka One', cursive; font-size: clamp(.85rem,3.5vw,1rem);
+    color: var(--dark-purple); cursor: pointer;
+    transition: all .22s ease; text-align: center;
+    touch-action: manipulation; line-height: 1.3;
+  }
+  .menu-item:active { transform: scale(.95); }
+  .menu-item.active { background: var(--purple); color: white; border-color: var(--purple); }
+  .menu-item.urgent { background: #fff0ec; border-color: #FF7043; color: #BF360C; }
+  .menu-item.urgent.active { background: #FF7043; color: white; border-color: #FF7043; }
+
+  .game-area { z-index: 1; width: 100%; max-width: 500px; }
+
+  .hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
+  .score-badge {
+    background: rgba(255,255,255,.92); border-radius: 50px;
+    padding: 6px 16px; font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem; color: var(--dark-purple); box-shadow: 0 3px 12px rgba(0,0,0,.15);
+  }
+  .lives { font-size: 1.5rem; letter-spacing: 2px; }
+
+  .progress-bar { height: 8px; background: rgba(255,255,255,.3); border-radius: 50px; margin-bottom: 12px; overflow: hidden; }
+  .progress-fill { height: 100%; background: white; border-radius: 50px; transition: width .5s ease; }
+
+  .question-card {
+    background: var(--card-bg); border-radius: 24px;
+    padding: clamp(16px,5vw,30px) clamp(14px,4vw,28px);
+    text-align: center;
+    box-shadow: 0 16px 50px rgba(0,0,0,.2), 0 0 0 3px rgba(255,255,255,.4);
+    margin-bottom: 14px; backdrop-filter: blur(16px);
+    animation: slideIn .45s ease;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateY(-24px) scale(.96)} to{opacity:1;transform:none} }
+
+  .greek-word {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 9vw, 4.5rem);
+    color: var(--dark-purple); line-height: 1.1; margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(69,39,160,.18);
+  }
+  .transliteration { font-size: clamp(.85rem,3vw,1.05rem); color: #7E57C2; font-weight: 700; margin-bottom: 14px; font-style: italic; }
+
+  .speak-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white; border: none; border-radius: 50px;
+    padding: clamp(10px,3vw,14px) clamp(20px,6vw,34px);
+    font-family: 'Fredoka One', cursive; font-size: clamp(.95rem,4vw,1.25rem);
+    cursor: pointer; transition: all .25s ease;
+    box-shadow: 0 6px 20px rgba(102,126,234,.5);
+    display: inline-flex; align-items: center; gap: 8px;
+    touch-action: manipulation;
+  }
+  .speak-btn:active { transform: scale(.94); }
+  .speak-btn.speaking { animation: pulse .6s infinite alternate; }
+  @keyframes pulse { from{box-shadow:0 6px 20px rgba(102,126,234,.5)} to{box-shadow:0 6px 35px rgba(102,126,234,.9)} }
+
+  .choice-btn {
+    border: 3.5px solid transparent; border-radius: 20px;
+    cursor: pointer; transition: all .28s cubic-bezier(.34,1.56,.64,1);
+    background: var(--card-bg);
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    touch-action: manipulation;
+  }
+  .choice-btn:active { transform: scale(.96); }
+
+  .color-swatch { width: 100%; height: clamp(65px,17vw,105px); display: block; border-radius: 14px; }
+
+  .emoji-choice {
+    padding: clamp(10px,4vw,18px);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .emoji-big { font-size: clamp(2rem,8vw,3.2rem); line-height: 1; }
+
+  .choice-btn.correct { border-color: #00C853 !important; background: #E8F5E9 !important; animation: bounce .5s ease; }
+  .choice-btn.wrong   { border-color: #FF1744 !important; background: #FFEBEE !important; animation: shake .4s ease; }
+  @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.13) rotate(2deg)} 70%{transform:scale(.96)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-7px)} 80%{transform:translateX(7px)} }
+
+  .feedback-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 100; }
+  .feedback-emoji { font-size: clamp(5rem,20vw,8rem); animation: popFade 1.2s ease forwards; }
+  @keyframes popFade { 0%{opacity:0;transform:scale(.3) rotate(-20deg)} 30%{opacity:1;transform:scale(1.3) rotate(5deg)} 60%{transform:scale(1) rotate(0)} 80%{opacity:1} 100%{opacity:0;transform:scale(.8) translateY(-50px)} }
+
+  .end-screen { z-index: 1; text-align: center; color: white; animation: slideIn .6s ease; padding: 20px 10px; }
+  .end-screen .trophy { font-size: clamp(4rem,18vw,7rem); margin-bottom: 12px; animation: spinBounce .9s ease; }
+  @keyframes spinBounce { 0%{transform:scale(0) rotate(-180deg)} 60%{transform:scale(1.25) rotate(12deg)} 100%{transform:scale(1) rotate(0)} }
+  .end-screen h2 { font-family:'Fredoka One',cursive; font-size: clamp(1.8rem,7vw,3rem); text-shadow:0 4px 16px rgba(0,0,0,.3); margin-bottom: 10px; }
+  .end-screen p { font-size: clamp(1rem,4vw,1.3rem); margin-bottom: 22px; font-weight: 700; line-height: 1.6; }
+  .restart-btn {
+    background: white; color: var(--purple); border: none; border-radius: 50px;
+    padding: 14px 40px; font-family:'Fredoka One',cursive;
+    font-size: clamp(1.1rem,5vw,1.5rem); cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2); transition: all .25s ease;
+    touch-action: manipulation;
+  }
+  .restart-btn:active { transform: scale(.95); }
+
+  .urgent-badge {
+    background: #FF7043; color: white; border-radius: 50px;
+    padding: 4px 14px; font-family:'Fredoka One',cursive; font-size:.82rem;
+    display: inline-block; margin-bottom: 8px;
+  }
+
+  /* hint speaker btn on each choice */
+  .choice-wrap { position: relative; display: block; overflow: visible; }
+  .choices { display: grid; gap: clamp(10px,3vw,14px); grid-template-columns: 1fr 1fr; }
+  .choice-wrap .choice-btn { width: 100%; }
+  .hint-btn {
+    position: absolute; bottom: -10px; right: -10px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--purple); color: white;
+    border: 3px solid white; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.35);
+    transition: transform .2s ease, background .2s;
+    touch-action: manipulation; z-index: 10;
+    line-height: 1;
+  }
+  .hint-btn:active { transform: scale(.88); }
+  .hint-btn:hover { background: var(--purple); }
+
+  .confetti-piece { position: fixed; top: -20px; pointer-events: none; z-index: 200; border-radius: 2px; animation: confettiFall linear forwards; }
+  @keyframes confettiFall { to{transform:translateY(110vh) rotate(720deg);opacity:0} }
+
+  /* ── WIN SCREEN ── */
+  .win-screen-special {
+    z-index: 1; text-align: center; color: white;
+    animation: slideIn .6s ease; padding: 10px;
+    position: relative;
+  }
+  .win-stars-row {
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: 4px; margin-bottom: 10px;
+  }
+  .win-star {
+    font-size: 2rem; opacity: 0;
+    animation: starPop .5s ease forwards;
+    display: inline-block;
+  }
+  @keyframes starPop {
+    0%  { opacity:0; transform: scale(0) rotate(-30deg) translateY(30px); }
+    60% { opacity:1; transform: scale(1.35) rotate(10deg) translateY(-8px); }
+    100%{ opacity:1; transform: scale(1) rotate(0deg) translateY(0); }
+  }
+  .win-star.big { font-size: 3.2rem; }
+  .win-star.huge { font-size: 4.5rem; }
+
+  .win-circle {
+    width: clamp(120px,35vw,180px); height: clamp(120px,35vw,180px);
+    border-radius: 50%; margin: 0 auto 16px;
+    background: radial-gradient(circle at 35% 35%, #fff9 0%, #ffe06688 50%, #ff980088 100%);
+    box-shadow: 0 0 0 8px rgba(255,255,255,.25), 0 0 60px rgba(255,215,0,.6);
+    display: flex; align-items: center; justify-content: center;
+    animation: glowPulse 2s ease infinite alternate, spinBounce .9s ease;
+    font-size: clamp(3.5rem,14vw,6rem);
+  }
+  @keyframes glowPulse {
+    from { box-shadow: 0 0 0 8px rgba(255,255,255,.25), 0 0 40px rgba(255,215,0,.5); }
+    to   { box-shadow: 0 0 0 14px rgba(255,255,255,.35), 0 0 80px rgba(255,215,0,.9); }
+  }
+
+  .win-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem,8vw,3.5rem);
+    text-shadow: 0 4px 20px rgba(0,0,0,.3);
+    margin-bottom: 6px;
+    animation: titleBounce 1s ease .6s both;
+  }
+  @keyframes titleBounce {
+    0%  { opacity:0; transform: scale(.5); }
+    70% { transform: scale(1.1); }
+    100%{ opacity:1; transform: scale(1); }
+  }
+  .win-greek {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.1rem,4vw,1.6rem);
+    color: rgba(255,255,255,.9);
+    margin-bottom: 6px;
+    animation: titleBounce 1s ease .8s both;
+  }
+  .win-score {
+    font-size: clamp(1rem,4vw,1.25rem);
+    font-weight: 900; margin-bottom: 24px;
+    animation: titleBounce 1s ease 1s both;
+  }
+  .win-score span { font-size: 1.5em; }
+  .win-play-btn {
+    background: white; color: var(--purple); border: none; border-radius: 50px;
+    padding: 14px 44px; font-family:'Fredoka One',cursive;
+    font-size: clamp(1.1rem,5vw,1.5rem); cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,.25); transition: all .25s ease;
+    touch-action: manipulation;
+    animation: titleBounce 1s ease 1.2s both;
+  }
+  .win-play-btn:active { transform: scale(.95); }
+
+  /* floating stars around screen */
+  .win-float-star {
+    position: fixed; pointer-events: none; z-index: 150;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    animation: floatStar linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatStar {
+    0%   { opacity:0; transform: translateY(0) rotate(0deg) scale(.5); }
+    10%  { opacity:1; }
+    90%  { opacity:1; }
+    100% { opacity:0; transform: translateY(-100vh) rotate(360deg) scale(1.2); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="header">
+  <h1>🏛️ Greek for Kids</h1>
+  <div class="subtitle">Learn Greek for kindergarten! 🌟</div>
+</div>
+
+<!-- Hamburger bar -->
+<div class="menu-bar">
+  <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="current-cat-badge" id="currentCatBadge" onclick="toggleMenu()">🆘 Urgent</div>
+</div>
+
+<!-- Overlay backdrop -->
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+<!-- Slide-down panel -->
+<div class="menu-panel" id="menuPanel">
+  <h2>📚 Choose a Topic</h2>
+  <div class="menu-grid" id="menuGrid"></div>
+</div>
+
+<div class="game-area" id="gameArea"></div>
+<div class="feedback-overlay" id="feedbackOverlay"></div>
+
+<script>
+const categories = {
+  urgent: {
+    name: '🆘 Urgent',
+    urgent: true,
+    items: [
+      { greek: 'Βοήθεια!', phonetic: 'Voíthia!', type: 'emoji', value: '🆘', hebrew: 'עזרה' },
+      { greek: 'Τουαλέτα', phonetic: 'Tualéta', type: 'emoji', value: '🚽', hebrew: 'שירותים' },
+      { greek: 'Νερό', phonetic: 'Neró', type: 'emoji', value: '💧', hebrew: 'מים' },
+      { greek: 'Πονάω', phonetic: 'Ponáo', type: 'emoji', value: '😭', hebrew: 'כואב לי' },
+      { greek: 'Κουράστηκα', phonetic: 'Kurástika', type: 'emoji', value: '😴', hebrew: 'עייפתי' },
+      { greek: 'Κρύο', phonetic: 'Krío', type: 'emoji', value: '🥶', hebrew: 'קר לי' },
+      { greek: 'Ζέστη', phonetic: 'Zésti', type: 'emoji', value: '🥵', hebrew: 'חם לי' },
+      { greek: 'Φαγητό', phonetic: 'Fayitó', type: 'emoji', value: '🍽️', hebrew: 'אוכל' },
+    ]
+  },
+  social: {
+    name: '👋 Social',
+    items: [
+      { greek: 'Γεια!', phonetic: 'Ya!', type: 'emoji', value: '👋', hebrew: 'שלום' },
+      { greek: 'Ευχαριστώ', phonetic: 'Efharistó', type: 'emoji', value: '🙏', hebrew: 'תודה' },
+      { greek: 'Παρακαλώ', phonetic: 'Parakaló', type: 'emoji', value: '🙌', hebrew: 'בבקשה' },
+      { greek: 'Ναι', phonetic: 'Ne', type: 'emoji', value: '✅', hebrew: 'כן' },
+      { greek: 'Όχι', phonetic: 'Óhi', type: 'emoji', value: '❌', hebrew: 'לא' },
+      { greek: 'Φίλη', phonetic: 'Fíli', type: 'emoji', value: '👧', hebrew: 'חברה' },
+      { greek: 'Παιχνίδι', phonetic: 'Pehnídi', type: 'emoji', value: '🧸', hebrew: 'משחק' },
+      { greek: 'Συγγνώμη', phonetic: 'Signómi', type: 'emoji', value: '🙇', hebrew: 'סליחה' },
+    ]
+  },
+  feelings: {
+    name: '😊 Feelings',
+    items: [
+      { greek: 'Χαρούμενος', phonetic: 'Harúmenos', type: 'emoji', value: '😄', hebrew: 'שמח' },
+      { greek: 'Λυπημένος', phonetic: 'Lipimenos', type: 'emoji', value: '😢', hebrew: 'עצוב' },
+      { greek: 'Θυμωμένος', phonetic: 'Thimomenos', type: 'emoji', value: '😠', hebrew: 'כועס' },
+      { greek: 'Φοβάμαι', phonetic: 'Fováme', type: 'emoji', value: '😱', hebrew: 'מפחד' },
+      { greek: 'Αγαπώ', phonetic: 'Agapó', type: 'emoji', value: '❤️', hebrew: 'אוהב' },
+      { greek: 'Εκπλησσόμαι', phonetic: 'Ekplissóme', type: 'emoji', value: '🤩', hebrew: 'מופתע' },
+      { greek: 'Βαριέμαι', phonetic: 'Variéme', type: 'emoji', value: '🥱', hebrew: 'משתעמם' },
+      { greek: 'Ντρέπομαι', phonetic: 'Drépome', type: 'emoji', value: '🙈', hebrew: 'מתבייש' },
+    ]
+  },
+  family: {
+    name: '👨‍👩‍👧 Family',
+    items: [
+      { greek: 'Μαμά', phonetic: 'Mamá', type: 'emoji', value: '👩', hebrew: 'אמא' },
+      { greek: 'Μπαμπάς', phonetic: 'Babás', type: 'emoji', value: '👨', hebrew: 'אבא' },
+      { greek: 'Αδερφή', phonetic: 'Aderfí', type: 'emoji', value: '👧', hebrew: 'אחות' },
+      { greek: 'Αδερφός', phonetic: 'Aderfós', type: 'emoji', value: '👦', hebrew: 'אח' },
+      { greek: 'Γιαγιά', phonetic: 'Yayá', type: 'emoji', value: '👵', hebrew: 'סבתא' },
+      { greek: 'Παππούς', phonetic: 'Papús', type: 'emoji', value: '👴', hebrew: 'סבא' },
+      { greek: 'Μωρό', phonetic: 'Moró', type: 'emoji', value: '👶', hebrew: 'תינוק' },
+      { greek: 'Κατοικίδιο', phonetic: 'Katikídio', type: 'emoji', value: '🐶', hebrew: 'חיית מחמד' },
+    ]
+  },
+  classroom: {
+    name: '🏫 Classroom',
+    items: [
+      { greek: 'Δάσκαλος', phonetic: 'Dáskalos', type: 'emoji', value: '👩‍🏫', hebrew: 'מורה' },
+      { greek: 'Βιβλίο', phonetic: 'Vivlío', type: 'emoji', value: '📚', hebrew: 'ספר' },
+      { greek: 'Μολύβι', phonetic: 'Molívi', type: 'emoji', value: '✏️', hebrew: 'עיפרון' },
+      { greek: 'Ψαλίδι', phonetic: 'Psalídi', type: 'emoji', value: '✂️', hebrew: 'מספריים' },
+      { greek: 'Κόλλα', phonetic: 'Kóla', type: 'emoji', value: '🖊️', hebrew: 'דבק' },
+      { greek: 'Χαρτί', phonetic: 'Hartí', type: 'emoji', value: '📄', hebrew: 'נייר' },
+      { greek: 'Πίνακας', phonetic: 'Pínakas', type: 'emoji', value: '🖼️', hebrew: 'לוח' },
+      { greek: 'Χρώματα', phonetic: 'Hrómata', type: 'emoji', value: '🖍️', hebrew: 'צבעים' },
+      { greek: 'Σακίδιο', phonetic: 'Sakídio', type: 'emoji', value: '🎒', hebrew: 'תיק' },
+      { greek: 'Κυβάκια', phonetic: 'Kivákia', type: 'emoji', value: '🧩', hebrew: 'פאזל' },
+    ]
+  },
+  actions: {
+    name: '🏃 Actions',
+    items: [
+      { greek: 'Τρέχω', phonetic: 'Trého', type: 'emoji', value: '🏃', hebrew: 'רץ' },
+      { greek: 'Κάθομαι', phonetic: 'Káthome', type: 'emoji', value: '🪑', hebrew: 'יושב' },
+      { greek: 'Τρώω', phonetic: 'Tróo', type: 'emoji', value: '🍴', hebrew: 'אוכל' },
+      { greek: 'Κοιμάμαι', phonetic: 'Kimáme', type: 'emoji', value: '😴', hebrew: 'ישן' },
+      { greek: 'Παίζω', phonetic: 'Pézo', type: 'emoji', value: '⚽', hebrew: 'משחק' },
+      { greek: 'Ζωγραφίζω', phonetic: 'Zografízo', type: 'emoji', value: '🎨', hebrew: 'מצייר' },
+      { greek: 'Τραγουδώ', phonetic: 'Tragudó', type: 'emoji', value: '🎵', hebrew: 'שר' },
+      { greek: 'Χορεύω', phonetic: 'Horévo', type: 'emoji', value: '💃', hebrew: 'רוקד' },
+      { greek: 'Διαβάζω', phonetic: 'Diavázo', type: 'emoji', value: '📖', hebrew: 'קורא' },
+      { greek: 'Γελώ', phonetic: 'Yeló', type: 'emoji', value: '😂', hebrew: 'צוחק' },
+    ]
+  },
+  weather: {
+    name: '☀️ Weather',
+    items: [
+      { greek: 'Ήλιος', phonetic: 'Ílios', type: 'emoji', value: '☀️', hebrew: 'שמש' },
+      { greek: 'Βροχή', phonetic: 'Vrohí', type: 'emoji', value: '🌧️', hebrew: 'גשם' },
+      { greek: 'Σύννεφο', phonetic: 'Sínefo', type: 'emoji', value: '☁️', hebrew: 'ענן' },
+      { greek: 'Χιόνι', phonetic: 'Hióni', type: 'emoji', value: '❄️', hebrew: 'שלג' },
+      { greek: 'Αέρας', phonetic: 'Aéras', type: 'emoji', value: '🌬️', hebrew: 'רוח' },
+      { greek: 'Ουράνιο τόξο', phonetic: 'Uránio tóxo', type: 'emoji', value: '🌈', hebrew: 'קשת בענן' },
+      { greek: 'Καταιγίδα', phonetic: 'Katayída', type: 'emoji', value: '⛈️', hebrew: 'סופה' },
+      { greek: 'Ζεστός', phonetic: 'Zostós', type: 'emoji', value: '🌡️', hebrew: 'חם' },
+    ]
+  },
+  home: {
+    name: '🏠 Home',
+    items: [
+      { greek: 'Κρεβάτι', phonetic: 'Krevári', type: 'emoji', value: '🛏️', hebrew: 'מיטה' },
+      { greek: 'Μπάνιο', phonetic: 'Bánio', type: 'emoji', value: '🛁', hebrew: 'אמבטיה' },
+      { greek: 'Κουζίνα', phonetic: 'Kuzína', type: 'emoji', value: '🍳', hebrew: 'מטבח' },
+      { greek: 'Τηλεόραση', phonetic: 'Tileórasi', type: 'emoji', value: '📺', hebrew: 'טלוויזיה' },
+      { greek: 'Πόρτα', phonetic: 'Pórta', type: 'emoji', value: '🚪', hebrew: 'דלת' },
+      { greek: 'Παράθυρο', phonetic: 'Paráthiro', type: 'emoji', value: '🪟', hebrew: 'חלון' },
+      { greek: 'Καρέκλα', phonetic: 'Karékla', type: 'emoji', value: '🪑', hebrew: 'כיסא' },
+      { greek: 'Καναπές', phonetic: 'Kanapés', type: 'emoji', value: '🛋️', hebrew: 'ספה' },
+      { greek: 'Καθρέφτης', phonetic: 'Kathreftis', type: 'emoji', value: '🪞', hebrew: 'מראה' },
+    ]
+  },
+  colors: {
+    name: '🎨 Colors',
+    items: [
+      { greek: 'Κόκκινο', phonetic: 'Kókkino', type: 'color', value: '#E53935', hebrew: 'אדום' },
+      { greek: 'Μπλε', phonetic: 'Ble', type: 'color', value: '#1E88E5', hebrew: 'כחול' },
+      { greek: 'Κίτρινο', phonetic: 'Kítrino', type: 'color', value: '#FDD835', hebrew: 'צהוב' },
+      { greek: 'Πράσινο', phonetic: 'Prásino', type: 'color', value: '#43A047', hebrew: 'ירוק' },
+      { greek: 'Πορτοκαλί', phonetic: 'Portokali', type: 'color', value: '#FB8C00', hebrew: 'כתום' },
+      { greek: 'Ροζ', phonetic: 'Roz', type: 'color', value: '#EC407A', hebrew: 'ורוד' },
+      { greek: 'Μωβ', phonetic: 'Mov', type: 'color', value: '#8E24AA', hebrew: 'סגול' },
+      { greek: 'Λευκό', phonetic: 'Lefkó', type: 'color', value: '#F5F5F5', border: true, hebrew: 'לבן' },
+      { greek: 'Μαύρο', phonetic: 'Mávro', type: 'color', value: '#212121', hebrew: 'שחור' },
+      { greek: 'Καφέ', phonetic: 'Kafé', type: 'color', value: '#795548', hebrew: 'חום' },
+    ]
+  },
+  animals: {
+    name: '🐾 Animals',
+    items: [
+      { greek: 'Σκύλος', phonetic: 'Skílos', type: 'emoji', value: '🐶', hebrew: 'כלב' },
+      { greek: 'Γάτα', phonetic: 'Gáta', type: 'emoji', value: '🐱', hebrew: 'חתול' },
+      { greek: 'Ψάρι', phonetic: 'Psári', type: 'emoji', value: '🐟', hebrew: 'דג' },
+      { greek: 'Πουλί', phonetic: 'Pulí', type: 'emoji', value: '🐦', hebrew: 'ציפור' },
+      { greek: 'Άλογο', phonetic: 'Álogo', type: 'emoji', value: '🐴', hebrew: 'סוס' },
+      { greek: 'Ελέφαντας', phonetic: 'Eléfantas', type: 'emoji', value: '🐘', hebrew: 'פיל' },
+      { greek: 'Λιοντάρι', phonetic: 'Liontári', type: 'emoji', value: '🦁', hebrew: 'אריה' },
+      { greek: 'Αγελάδα', phonetic: 'Ayeláda', type: 'emoji', value: '🐮', hebrew: 'פרה' },
+      { greek: 'Κουνέλι', phonetic: 'Kunéli', type: 'emoji', value: '🐰', hebrew: 'ארנב' },
+      { greek: 'Χελώνα', phonetic: 'Helóna', type: 'emoji', value: '🐢', hebrew: 'צב' },
+    ]
+  },
+  food: {
+    name: '🍎 Food',
+    items: [
+      { greek: 'Μήλο', phonetic: 'Mílo', type: 'emoji', value: '🍎', hebrew: 'תפוח' },
+      { greek: 'Μπανάνα', phonetic: 'Banána', type: 'emoji', value: '🍌', hebrew: 'בננה' },
+      { greek: 'Ψωμί', phonetic: 'Psomí', type: 'emoji', value: '🍞', hebrew: 'לחם' },
+      { greek: 'Τυρί', phonetic: 'Tirí', type: 'emoji', value: '🧀', hebrew: 'גבינה' },
+      { greek: 'Αυγό', phonetic: 'Avgó', type: 'emoji', value: '🥚', hebrew: 'ביצה' },
+      { greek: 'Γάλα', phonetic: 'Gála', type: 'emoji', value: '🥛', hebrew: 'חלב' },
+      { greek: 'Σοκολάτα', phonetic: 'Sokoláta', type: 'emoji', value: '🍫', hebrew: 'שוקולד' },
+      { greek: 'Πίτσα', phonetic: 'Pítsa', type: 'emoji', value: '🍕', hebrew: 'פיצה' },
+      { greek: 'Φράουλα', phonetic: 'Fráula', type: 'emoji', value: '🍓', hebrew: 'תות' },
+      { greek: 'Καρπούζι', phonetic: 'Karpúzi', type: 'emoji', value: '🍉', hebrew: 'אבטיח' },
+    ]
+  },
+  clothing: {
+    name: '👕 Clothes',
+    items: [
+      { greek: 'Μπλούζα', phonetic: 'Blúza', type: 'emoji', value: '👕', hebrew: 'חולצה' },
+      { greek: 'Παντελόνι', phonetic: 'Pandelóni', type: 'emoji', value: '👖', hebrew: 'מכנסיים' },
+      { greek: 'Παπούτσια', phonetic: 'Papútsia', type: 'emoji', value: '👟', hebrew: 'נעליים' },
+      { greek: 'Καπέλο', phonetic: 'Kapélo', type: 'emoji', value: '🧢', hebrew: 'כובע' },
+      { greek: 'Κάλτσες', phonetic: 'Kálces', type: 'emoji', value: '🧦', hebrew: 'גרביים' },
+      { greek: 'Φόρεμα', phonetic: 'Fórema', type: 'emoji', value: '👗', hebrew: 'שמלה' },
+      { greek: 'Σακάκι', phonetic: 'Sakáki', type: 'emoji', value: '🧥', hebrew: 'מעיל' },
+      { greek: 'Τσάντα', phonetic: 'Tsánda', type: 'emoji', value: '🎒', hebrew: 'תיק' },
+    ]
+  },
+  utensils: {
+    name: '🍴 Utensils',
+    items: [
+      { greek: 'Πιάτο', phonetic: 'Piáto', type: 'emoji', value: '🍽️', hebrew: 'צלחת' },
+      { greek: 'Κουτάλι', phonetic: 'Kutáli', type: 'emoji', value: '🥄', hebrew: 'כף' },
+      { greek: 'Πιρούνι', phonetic: 'Pirúni', type: 'emoji', value: '🍴', hebrew: 'מזלג' },
+      { greek: 'Ποτήρι', phonetic: 'Potíri', type: 'emoji', value: '🥤', hebrew: 'כוס' },
+      { greek: 'Μαχαίρι', phonetic: 'Mahéri', type: 'emoji', value: '🔪', hebrew: 'סכין' },
+      { greek: 'Κατσαρόλα', phonetic: 'Katsaróla', type: 'emoji', value: '🫕', hebrew: 'סיר' },
+      { greek: 'Μπολ', phonetic: 'Bol', type: 'emoji', value: '🥣', hebrew: 'קערה' },
+      { greek: 'Τηγάνι', phonetic: 'Tigáni', type: 'emoji', value: '🍳', hebrew: 'מחבת' },
+    ]
+  },
+  body: {
+    name: '👁️ Body',
+    items: [
+      { greek: 'Μάτια', phonetic: 'Mátia', type: 'emoji', value: '👁️', hebrew: 'עיניים' },
+      { greek: 'Μύτη', phonetic: 'Míti', type: 'emoji', value: '👃', hebrew: 'אף' },
+      { greek: 'Στόμα', phonetic: 'Stóma', type: 'emoji', value: '👄', hebrew: 'פה' },
+      { greek: 'Αυτί', phonetic: 'Aftí', type: 'emoji', value: '👂', hebrew: 'אוזן' },
+      { greek: 'Χέρι', phonetic: 'Héri', type: 'emoji', value: '✋', hebrew: 'יד' },
+      { greek: 'Πόδι', phonetic: 'Pódi', type: 'emoji', value: '🦶', hebrew: 'רגל' },
+      { greek: 'Κεφάλι', phonetic: 'Kefáli', type: 'emoji', value: '🗣️', hebrew: 'ראש' },
+      { greek: 'Δόντια', phonetic: 'Dóntia', type: 'emoji', value: '🦷', hebrew: 'שיניים' },
+      { greek: 'Κοιλιά', phonetic: 'Koiliá', type: 'emoji', value: '🫃', hebrew: 'בטן' },
+      { greek: 'Καρδιά', phonetic: 'Kardiá', type: 'emoji', value: '❤️', hebrew: 'לב' },
+    ]
+  },
+  face: {
+    name: '😊 Face',
+    items: [
+      { greek: 'Μάτια', phonetic: 'Mátia', type: 'emoji', value: '👁️', hebrew: 'עיניים' },
+      { greek: 'Μύτη', phonetic: 'Míti', type: 'emoji', value: '👃', hebrew: 'אף' },
+      { greek: 'Στόμα', phonetic: 'Stóma', type: 'emoji', value: '👄', hebrew: 'פה' },
+      { greek: 'Αυτιά', phonetic: 'Aftiá', type: 'emoji', value: '👂', hebrew: 'אוזניים' },
+      { greek: 'Δόντια', phonetic: 'Dóntia', type: 'emoji', value: '🦷', hebrew: 'שיניים' },
+      { greek: 'Γλώσσα', phonetic: 'Glóssa', type: 'emoji', value: '👅', hebrew: 'לשון' },
+      { greek: 'Μαλλιά', phonetic: 'Maliá', type: 'emoji', value: '💇', hebrew: 'שיער' },
+      { greek: 'Φρύδια', phonetic: 'Frídia', type: 'emoji', value: '🤨', hebrew: 'גבות' },
+      { greek: 'Μάγουλα', phonetic: 'Mágoula', type: 'emoji', value: '🥰', hebrew: 'לחיים' },
+      { greek: 'Κεφάλι', phonetic: 'Kefáli', type: 'emoji', value: '🗣️', hebrew: 'ראש' },
+    ]
+  },
+  shapes: {
+    name: '🔷 Shapes',
+    items: [
+      { greek: 'Κύκλος', phonetic: 'Kíklos', type: 'emoji', value: '⭕', hebrew: 'עיגול' },
+      { greek: 'Τετράγωνο', phonetic: 'Tetrágono', type: 'emoji', value: '⬛', hebrew: 'ריבוע' },
+      { greek: 'Τρίγωνο', phonetic: 'Trígono', type: 'emoji', value: '🔺', hebrew: 'משולש' },
+      { greek: 'Αστέρι', phonetic: 'Astéri', type: 'emoji', value: '⭐', hebrew: 'כוכב' },
+      { greek: 'Καρδιά', phonetic: 'Kardiá', type: 'emoji', value: '❤️', hebrew: 'לב' },
+      { greek: 'Διαμάντι', phonetic: 'Diamándi', type: 'emoji', value: '💎', hebrew: 'יהלום' },
+    ]
+  },
+  numbers: {
+    name: '🔢 Numbers',
+    items: [
+      { greek: 'Ένα', phonetic: 'Éna', type: 'number', value: 1, hebrew: 'אחד' },
+      { greek: 'Δύο', phonetic: 'Dío', type: 'number', value: 2, hebrew: 'שתיים' },
+      { greek: 'Τρία', phonetic: 'Tría', type: 'number', value: 3, hebrew: 'שלוש' },
+      { greek: 'Τέσσερα', phonetic: 'Téssera', type: 'number', value: 4, hebrew: 'ארבע' },
+      { greek: 'Πέντε', phonetic: 'Pénte', type: 'number', value: 5, hebrew: 'חמש' },
+      { greek: 'Έξι', phonetic: 'Éxi', type: 'number', value: 6, hebrew: 'שש' },
+      { greek: 'Επτά', phonetic: 'Eptá', type: 'number', value: 7, hebrew: 'שבע' },
+      { greek: 'Οκτώ', phonetic: 'Októ', type: 'number', value: 8, hebrew: 'שמונה' },
+      { greek: 'Εννέα', phonetic: 'Ennéa', type: 'number', value: 9, hebrew: 'תשע' },
+      { greek: 'Δέκα', phonetic: 'Déka', type: 'number', value: 10, hebrew: 'עשר' },
+    ]
+  }
+};
+
+let currentCategory = 'urgent';
+let questions = [], currentQ = 0, score = 0, lives = 3, answered = false;
+const QS = 8, CHOICES = 4;
+
+// Stars
+(function(){
+  const c = document.getElementById('stars');
+  for(let i=0;i<25;i++){
+    const s=document.createElement('div'); s.className='star';
+    const sz=Math.random()*4+2;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+    c.appendChild(s);
+  }
+})();
+
+function buildMenu() {
+  document.getElementById('menuGrid').innerHTML =
+    Object.entries(categories).map(([k,cat])=> {
+      const isActive = k===currentCategory;
+      const isUrgent = !!cat.urgent;
+      return `<button class="menu-item${isActive?' active':''}${isUrgent?' urgent':''}" onclick="selectCategory('${k}')">${cat.name}</button>`;
+    }).join('');
+}
+
+function toggleMenu() {
+  const panel = document.getElementById('menuPanel');
+  const overlay = document.getElementById('menuOverlay');
+  const btn = document.getElementById('hamburgerBtn');
+  const isOpen = panel.classList.contains('open');
+  if(isOpen) { closeMenu(); } else {
+    panel.classList.add('open');
+    overlay.classList.add('open');
+    btn.classList.add('open');
+    buildMenu();
+  }
+}
+
+function closeMenu() {
+  document.getElementById('menuPanel').classList.remove('open');
+  document.getElementById('menuOverlay').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+}
+
+function selectCategory(cat) {
+  currentCategory = cat;
+  document.getElementById('currentCatBadge').textContent = categories[cat].name;
+  closeMenu();
+  startGame();
+}
+
+function speak(text, lang='el-GR') {
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang; u.rate=0.72; u.pitch=1.1;
+  speechSynthesis.speak(u);
+}
+
+function doSpeak(greek, btn) {
+  if(btn){btn.classList.add('speaking');setTimeout(()=>btn.classList.remove('speaking'),2000);}
+  speak(greek,'el-GR');
+}
+
+function speakHebrew(text) {
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'he-IL'; u.rate = 0.8; u.pitch = 1.1;
+  speechSynthesis.speak(u);
+}
+
+function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
+
+function startGame() {
+  const items = categories[currentCategory].items;
+  questions = shuffle(items).slice(0, Math.min(QS, items.length));
+  currentQ=0; score=0; lives=3; answered=false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const ga = document.getElementById('gameArea');
+  if(currentQ >= questions.length){renderWin();return;}
+
+  const item = questions[currentQ];
+  const all = categories[currentCategory].items;
+  const others = shuffle(all.filter(i=>i.greek!==item.greek)).slice(0, CHOICES-1);
+  const choices = shuffle([item,...others]);
+  const pct = (currentQ/questions.length)*100;
+  const isUrgent = !!categories[currentCategory].urgent;
+
+  const safeGreek = item.greek.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+
+  ga.innerHTML = `
+    <div class="hud">
+      <div class="score-badge">⭐ ${score}</div>
+      <div class="lives">${'❤️'.repeat(lives)}${'🖤'.repeat(3-lives)}</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="question-card">
+      ${isUrgent?'<span class="urgent-badge">🆘 Important word!</span>':''}
+      <div class="greek-word">${item.greek}</div>
+      <div class="transliteration">(${item.phonetic})</div>
+      <button class="speak-btn" id="speakBtn" onclick="doSpeak('${safeGreek}',this)">
+        🔊 Hear the word
+      </button>
+    </div>
+    <div class="choices">
+      ${choices.map((c,i)=>renderChoice(c, c.greek===item.greek, i)).join('')}
+    </div>
+  `;
+
+  setTimeout(()=>doSpeak(item.greek, document.getElementById('speakBtn')), 600);
+}
+
+function renderChoice(item, isCorrect, idx) {
+  const d = `data-correct="${isCorrect}"`;
+  const safeHeb = (item.hebrew||'').replace(/'/g,"\\'");
+  const hintBtn = item.hebrew
+    ? `<button class="hint-btn" onclick="event.stopPropagation();speakHebrew('${safeHeb}')" title="${safeHeb}">🔊</button>`
+    : '';
+
+  if(item.type==='color') {
+    return `<div class="choice-wrap">
+      <button class="choice-btn" ${d} onclick="choose(this)">
+        <div class="color-swatch" style="background:${item.value};${item.border?'border:3px solid #ccc;':''}"></div>
+      </button>
+    </div>`;
+  }
+  if(item.type==='number') {
+    return `<div class="choice-wrap">
+      <button class="choice-btn" ${d} onclick="choose(this)">
+        <div class="emoji-choice">
+          <span style="font-family:'Fredoka One',cursive;font-size:clamp(2rem,8vw,3rem);color:#4527A0">${item.value}</span>
+          <span style="font-size:.85rem">${'⭐'.repeat(Math.min(item.value,5))}${item.value>5?'…':''}</span>
+        </div>
+      </button>${hintBtn}
+    </div>`;
+  }
+  return `<div class="choice-wrap">
+    <button class="choice-btn" ${d} onclick="choose(this)">
+      <div class="emoji-choice">
+        <span class="emoji-big">${item.value}</span>
+      </div>
+    </button>${hintBtn}
+  </div>`;
+}
+
+function choose(btn) {
+  if(answered) return;
+  answered = true;
+  const isCorrect = btn.dataset.correct==='true';
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    if(b.dataset.correct==='true') b.classList.add('correct');
+    else if(b===btn&&!isCorrect) b.classList.add('wrong');
+    b.style.pointerEvents='none';
+  });
+  if(isCorrect){
+    score+=10; showFeedback('🎉'); speak('Μπράβο!','el-GR'); confetti();
+  } else {
+    lives--; showFeedback('😅'); speak('Όχι!','el-GR');
+  }
+  if(lives<=0){setTimeout(renderGameOver,1400);return;}
+  setTimeout(()=>{currentQ++;answered=false;renderQuestion();},1400);
+}
+
+function showFeedback(emoji) {
+  const o=document.getElementById('feedbackOverlay');
+  o.innerHTML=`<div class="feedback-emoji">${emoji}</div>`;
+  setTimeout(()=>o.innerHTML='',1300);
+}
+
+function confetti() {
+  const colors=['#f00','#0f0','#00f','#ff0','#f0f','#0ff','#ff8c00','#fff'];
+  for(let i=0;i<35;i++){
+    const el=document.createElement('div'); el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}vw;background:${colors[~~(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;border-radius:${Math.random()>.5?'50%':'2px'};width:${8+Math.random()*10}px;height:${8+Math.random()*10}px;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  }
+}
+
+function renderWin() {
+  // staggered stars row: small big huge big small
+  const starSizes = ['','big','huge','big',''];
+  const starsHTML = starSizes.map((cls,i)=>
+    `<span class="win-star ${cls}" style="animation-delay:${0.15*i}s">⭐</span>`
+  ).join('');
+
+  const perfectScore = (score === questions.length * 10);
+  const title = perfectScore ? '🌟 Perfect! 🌟' : '🎉 Amazing! 🎉';
+  const greek = perfectScore ? 'Τέλεια! Είσαι πρωταθλήτρια!' : 'Μπράβο! Πολύ καλά!';
+  const sub = perfectScore ? 'You got every single one!' : `Score: ${score} points`;
+
+  document.getElementById('gameArea').innerHTML=`
+    <div class="win-screen-special">
+      <div class="win-stars-row">${starsHTML}</div>
+      <div class="win-circle">🏆</div>
+      <div class="win-title">${title}</div>
+      <div class="win-greek">${greek}</div>
+      <div class="win-score"><span>${score}</span> points &nbsp; ${'❤️'.repeat(lives)}</div>
+      <button class="win-play-btn" onclick="startGame()">🔄 Play again!</button>
+    </div>`;
+
+  // lots of confetti
+  confetti(); confetti(); setTimeout(confetti, 400); setTimeout(confetti, 800);
+
+  // floating stars around screen
+  document.querySelectorAll('.win-float-star').forEach(e=>e.remove());
+  for(let i=0;i<18;i++){
+    const s = document.createElement('div');
+    s.className = 'win-float-star';
+    s.textContent = ['⭐','🌟','✨'][i%3];
+    s.style.cssText = `left:${5+Math.random()*90}vw;bottom:${-10+Math.random()*20}vh;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*3}s;`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 10000);
+  }
+
+  // speak congratulation
+  setTimeout(()=>speak('Μπράβο! Τέλεια!','el-GR'), 800);
+}
+
+function renderGameOver() {
+  document.getElementById('gameArea').innerHTML=`
+    <div class="end-screen">
+      <div class="trophy">💪</div>
+      <h2>Don't give up!</h2>
+      <p>Score: ${score} points</p>
+      <button class="restart-btn" onclick="startGame()">🔄 Try again!</button>
+    </div>`;
+}
+
+startGame();
+</script>
+</body>
+</html>
