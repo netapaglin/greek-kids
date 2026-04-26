@@ -8,7 +8,7 @@
 <style>
   :root { --card-bg: rgba(255,255,255,0.93); --purple: #764ba2; --dark-purple: #4527A0; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
- 
+
   body {
     font-family: 'Nunito', sans-serif;
     background: linear-gradient(160deg, #667eea 0%, #764ba2 60%, #f093fb 100%);
@@ -17,11 +17,11 @@
     padding: 12px 10px 24px;
     overflow-x: hidden;
   }
- 
+
   .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite alternate; }
   @keyframes twinkle { 0%{opacity:.2;transform:scale(1)} 100%{opacity:.8;transform:scale(1.4)} }
- 
+
   .header { z-index: 1; text-align: center; margin-bottom: 10px; }
   .header h1 {
     font-family: 'Fredoka One', cursive;
@@ -29,7 +29,7 @@
     color: white; text-shadow: 0 3px 12px rgba(0,0,0,.3); letter-spacing: 1px;
   }
   .header .subtitle { font-size: .9rem; color: rgba(255,255,255,.88); font-weight: 700; margin-top: 2px; }
- 
+
   /* ── HAMBURGER ── */
   .menu-bar {
     z-index: 10; width: 100%; max-width: 500px;
@@ -97,9 +97,9 @@
   .menu-item.active { background: var(--purple); color: white; border-color: var(--purple); }
   .menu-item.urgent { background: #fff0ec; border-color: #FF7043; color: #BF360C; }
   .menu-item.urgent.active { background: #FF7043; color: white; border-color: #FF7043; }
- 
+
   .game-area { z-index: 1; width: 100%; max-width: 500px; }
- 
+
   .hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
   .score-badge {
     background: rgba(255,255,255,.92); border-radius: 50px;
@@ -107,10 +107,10 @@
     font-size: 1.1rem; color: var(--dark-purple); box-shadow: 0 3px 12px rgba(0,0,0,.15);
   }
   .lives { font-size: 1.5rem; letter-spacing: 2px; }
- 
+
   .progress-bar { height: 8px; background: rgba(255,255,255,.3); border-radius: 50px; margin-bottom: 12px; overflow: hidden; }
   .progress-fill { height: 100%; background: white; border-radius: 50px; transition: width .5s ease; }
- 
+
   .question-card {
     background: var(--card-bg); border-radius: 24px;
     padding: clamp(16px,5vw,30px) clamp(14px,4vw,28px);
@@ -120,7 +120,7 @@
     animation: slideIn .45s ease;
   }
   @keyframes slideIn { from{opacity:0;transform:translateY(-24px) scale(.96)} to{opacity:1;transform:none} }
- 
+
   .greek-word {
     font-family: 'Fredoka One', cursive;
     font-size: clamp(2rem, 9vw, 4.5rem);
@@ -128,7 +128,7 @@
     text-shadow: 0 2px 8px rgba(69,39,160,.18);
   }
   .transliteration { font-size: clamp(.85rem,3vw,1.05rem); color: #7E57C2; font-weight: 700; margin-bottom: 14px; font-style: italic; }
- 
+
   .speak-btn {
     background: linear-gradient(135deg, #667eea, #764ba2);
     color: white; border: none; border-radius: 50px;
@@ -142,7 +142,7 @@
   .speak-btn:active { transform: scale(.94); }
   .speak-btn.speaking { animation: pulse .6s infinite alternate; }
   @keyframes pulse { from{box-shadow:0 6px 20px rgba(102,126,234,.5)} to{box-shadow:0 6px 35px rgba(102,126,234,.9)} }
- 
+
   .choice-btn {
     border: 3.5px solid transparent; border-radius: 20px;
     cursor: pointer; transition: all .28s cubic-bezier(.34,1.56,.64,1);
@@ -151,24 +151,24 @@
     touch-action: manipulation;
   }
   .choice-btn:active { transform: scale(.96); }
- 
+
   .color-swatch { width: 100%; height: clamp(65px,17vw,105px); display: block; border-radius: 14px; }
- 
+
   .emoji-choice {
     padding: clamp(10px,4vw,18px);
     display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
   .emoji-big { font-size: clamp(2rem,8vw,3.2rem); line-height: 1; }
- 
+
   .choice-btn.correct { border-color: #00C853 !important; background: #E8F5E9 !important; animation: bounce .5s ease; }
   .choice-btn.wrong   { border-color: #FF1744 !important; background: #FFEBEE !important; animation: shake .4s ease; }
   @keyframes bounce { 0%,100%{transform:scale(1)} 40%{transform:scale(1.13) rotate(2deg)} 70%{transform:scale(.96)} }
   @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-7px)} 80%{transform:translateX(7px)} }
- 
+
   .feedback-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 100; }
   .feedback-emoji { font-size: clamp(5rem,20vw,8rem); animation: popFade 1.2s ease forwards; }
   @keyframes popFade { 0%{opacity:0;transform:scale(.3) rotate(-20deg)} 30%{opacity:1;transform:scale(1.3) rotate(5deg)} 60%{transform:scale(1) rotate(0)} 80%{opacity:1} 100%{opacity:0;transform:scale(.8) translateY(-50px)} }
- 
+
   .end-screen { z-index: 1; text-align: center; color: white; animation: slideIn .6s ease; padding: 20px 10px; }
   .end-screen .trophy { font-size: clamp(4rem,18vw,7rem); margin-bottom: 12px; animation: spinBounce .9s ease; }
   @keyframes spinBounce { 0%{transform:scale(0) rotate(-180deg)} 60%{transform:scale(1.25) rotate(12deg)} 100%{transform:scale(1) rotate(0)} }
@@ -182,13 +182,13 @@
     touch-action: manipulation;
   }
   .restart-btn:active { transform: scale(.95); }
- 
+
   .urgent-badge {
     background: #FF7043; color: white; border-radius: 50px;
     padding: 4px 14px; font-family:'Fredoka One',cursive; font-size:.82rem;
     display: inline-block; margin-bottom: 8px;
   }
- 
+
   /* hint speaker btn on each choice */
   .choice-wrap { position: relative; display: block; overflow: visible; }
   .choices { display: grid; gap: clamp(10px,3vw,14px); grid-template-columns: 1fr 1fr; }
@@ -206,7 +206,7 @@
   }
   .hint-btn:active { transform: scale(.88); }
   .hint-btn:hover { background: var(--purple); }
- 
+
   /* ── WORD PREVIEW ── */
   .preview-screen {
     z-index: 1; width: 100%;
@@ -230,7 +230,7 @@
     touch-action: manipulation;
   }
   .skip-btn:active { transform: scale(.94); background: rgba(255,255,255,.4); }
- 
+
   .preview-card {
     background: var(--card-bg); border-radius: 26px;
     padding: clamp(24px,6vw,40px) clamp(18px,5vw,36px);
@@ -291,7 +291,7 @@
   }
   .preview-dot.done { background: white; }
   .preview-dot.current { background: white; transform: scale(1.4); }
- 
+
   /* ── SPLASH SCREEN ── */
   .splash {
     position: fixed; inset: 0; z-index: 200;
@@ -305,7 +305,7 @@
     animation: splashOut .5s ease forwards;
   }
   @keyframes splashOut { to{opacity:0; transform:scale(1.05)} }
- 
+
   .splash-title {
     font-family: 'Fredoka One', cursive;
     font-size: clamp(2.2rem,9vw,4rem);
@@ -360,10 +360,10 @@
     border-color: rgba(255,112,67,.7);
   }
   .splash-cat-btn.urgent-cat:hover { background: rgba(255,112,67,.55); }
- 
+
   .confetti-piece { position: fixed; top: -20px; pointer-events: none; z-index: 200; border-radius: 2px; animation: confettiFall linear forwards; }
   @keyframes confettiFall { to{transform:translateY(110vh) rotate(720deg);opacity:0} }
- 
+
   /* ── WIN SCREEN ── */
   .win-screen-special {
     z-index: 1; text-align: center; color: white;
@@ -386,7 +386,7 @@
   }
   .win-star.big { font-size: 3.2rem; }
   .win-star.huge { font-size: 4.5rem; }
- 
+
   .win-circle {
     width: clamp(120px,35vw,180px); height: clamp(120px,35vw,180px);
     border-radius: 50%; margin: 0 auto 16px;
@@ -400,7 +400,7 @@
     from { box-shadow: 0 0 0 8px rgba(255,255,255,.25), 0 0 40px rgba(255,215,0,.5); }
     to   { box-shadow: 0 0 0 14px rgba(255,255,255,.35), 0 0 80px rgba(255,215,0,.9); }
   }
- 
+
   .win-title {
     font-family: 'Fredoka One', cursive;
     font-size: clamp(2rem,8vw,3.5rem);
@@ -435,7 +435,7 @@
     animation: titleBounce 1s ease 1.2s both;
   }
   .win-play-btn:active { transform: scale(.95); }
- 
+
   /* floating stars around screen */
   .win-float-star {
     position: fixed; pointer-events: none; z-index: 150;
@@ -452,9 +452,9 @@
 </style>
 </head>
 <body>
- 
+
 <div class="stars" id="stars"></div>
- 
+
 <!-- SPLASH SCREEN -->
 <div class="splash" id="splashScreen">
   <div class="splash-mascot">🦉</div>
@@ -463,13 +463,13 @@
   <div class="splash-prompt">✨ בחרי נושא להתחיל! ✨</div>
   <div class="splash-grid" id="splashGrid"></div>
 </div>
- 
+
 <!-- GAME UI (hidden until category chosen) -->
 <div id="gameUI" style="display:none; width:100%; display:none; flex-direction:column; align-items:center;">
   <div class="header">
     <h1>🏛️ Greek for Kids</h1>
   </div>
- 
+
   <!-- Hamburger bar -->
   <div class="menu-bar">
     <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMenu()">
@@ -478,19 +478,19 @@
     <div class="current-cat-badge" id="currentCatBadge" onclick="toggleMenu()">🆘 חירום</div>
   </div>
 </div>
- 
+
 <!-- Overlay backdrop -->
 <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
- 
+
 <!-- Slide-down panel -->
 <div class="menu-panel" id="menuPanel">
   <h2>📚 בחרי נושא</h2>
   <div class="menu-grid" id="menuGrid"></div>
 </div>
- 
+
 <div class="game-area" id="gameArea"></div>
 <div class="feedback-overlay" id="feedbackOverlay"></div>
- 
+
 <script>
 const categories = {
   urgent: {
@@ -731,11 +731,11 @@ const categories = {
     ]
   }
 };
- 
+
 let currentCategory = 'urgent';
 let questions = [], currentQ = 0, score = 0, lives = 3, answered = false;
 const QS = 8, CHOICES = 4;
- 
+
 // Stars
 (function(){
   const c = document.getElementById('stars');
@@ -746,7 +746,7 @@ const QS = 8, CHOICES = 4;
     c.appendChild(s);
   }
 })();
- 
+
 function buildSplash() {
   const grid = document.getElementById('splashGrid');
   if(!grid) return;
@@ -757,7 +757,7 @@ function buildSplash() {
     </button>`;
   }).join('');
 }
- 
+
 function splashSelect(cat) {
   currentCategory = cat;
   // hide splash with animation
@@ -772,7 +772,7 @@ function splashSelect(cat) {
     startGame();
   }, 450);
 }
- 
+
 function buildMenu() {
   document.getElementById('menuGrid').innerHTML =
     Object.entries(categories).map(([k,cat])=> {
@@ -781,7 +781,7 @@ function buildMenu() {
       return `<button class="menu-item${isActive?' active':''}${isUrgent?' urgent':''}" onclick="selectCategory('${k}')">${cat.name}</button>`;
     }).join('');
 }
- 
+
 function toggleMenu() {
   const panel = document.getElementById('menuPanel');
   const overlay = document.getElementById('menuOverlay');
@@ -794,20 +794,20 @@ function toggleMenu() {
     buildMenu();
   }
 }
- 
+
 function closeMenu() {
   document.getElementById('menuPanel').classList.remove('open');
   document.getElementById('menuOverlay').classList.remove('open');
   document.getElementById('hamburgerBtn').classList.remove('open');
 }
- 
+
 function selectCategory(cat) {
   currentCategory = cat;
   document.getElementById('currentCatBadge').textContent = categories[cat].name;
   closeMenu();
   startGame();
 }
- 
+
 function goHome() {
   speechSynthesis.cancel();
   document.getElementById('gameUI').style.display = 'none';
@@ -817,7 +817,7 @@ function goHome() {
   splash.style.animation = 'none';
   setTimeout(() => splash.style.animation = '', 10);
 }
- 
+
 function speak(text, lang='el-GR') {
   if(!window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -825,12 +825,12 @@ function speak(text, lang='el-GR') {
   u.lang=lang; u.rate=0.72; u.pitch=1.1;
   speechSynthesis.speak(u);
 }
- 
+
 function doSpeak(greek, btn) {
   if(btn){btn.classList.add('speaking');setTimeout(()=>btn.classList.remove('speaking'),2000);}
   speak(greek,'el-GR');
 }
- 
+
 function speakHebrew(text) {
   if(!window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -838,14 +838,14 @@ function speakHebrew(text) {
   u.lang = 'he-IL'; u.rate = 0.8; u.pitch = 1.1;
   speechSynthesis.speak(u);
 }
- 
+
 function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
- 
+
 // ── PREVIEW STATE ──
 let previewItems = [];
 let previewIdx = 0;
 let previewSpeakDone = false;
- 
+
 function startGame() {
   const items = categories[currentCategory].items;
   questions = shuffle(items).slice(0, Math.min(QS, items.length));
@@ -855,30 +855,30 @@ function startGame() {
   previewIdx = 0;
   renderPreview();
 }
- 
+
 function startQuiz() {
   speechSynthesis.cancel();
   renderQuestion();
 }
- 
+
 function renderPreview() {
   const ga = document.getElementById('gameArea');
   const item = previewItems[previewIdx];
   const total = previewItems.length;
   const isLast = previewIdx === total - 1;
- 
+
   const dots = previewItems.map((_,i) => {
     const cls = i < previewIdx ? 'done' : i === previewIdx ? 'current' : '';
     return `<div class="preview-dot ${cls}"></div>`;
   }).join('');
- 
+
   let visual = '';
   if(item.type === 'color') {
     visual = `<div class="preview-color-swatch" style="background:${item.value};${item.border?'border:4px solid #ccc;':''}"></div>`;
   } else {
     visual = `<div class="preview-emoji">${item.value}</div>`;
   }
- 
+
   ga.innerHTML = `
     <div class="preview-screen">
       <div class="preview-top">
@@ -901,61 +901,61 @@ function renderPreview() {
       <div class="preview-dots">${dots}</div>
     </div>
   `;
- 
+
   // auto-speak greek then hebrew
   previewSpeakDone = false;
   document.getElementById('previewNextBtn').classList.remove('visible');
   speakPreviewSequence(item);
 }
- 
+
 function speakPreviewSequence(item) {
   if(!window.speechSynthesis) { revealNext(); return; }
   speechSynthesis.cancel();
- 
+
   const u1 = new SpeechSynthesisUtterance(item.greek);
   u1.lang = 'el-GR'; u1.rate = 0.72; u1.pitch = 1.1;
- 
+
   const u2 = new SpeechSynthesisUtterance(item.hebrew || '');
   u2.lang = 'he-IL'; u2.rate = 0.8; u2.pitch = 1.1;
   u2.onend = () => revealNext();
- 
+
   speechSynthesis.speak(u1);
   setTimeout(() => {
     if(item.hebrew) speechSynthesis.speak(u2);
     else revealNext();
   }, 1800);
 }
- 
+
 function revealNext() {
   const btn = document.getElementById('previewNextBtn');
   if(btn) btn.classList.add('visible');
 }
- 
+
 function previewSpeak() {
   const item = previewItems[previewIdx];
   const btn = document.getElementById('previewSpeakBtn');
   if(btn) { btn.classList.add('speaking'); setTimeout(()=>btn.classList.remove('speaking'),2500); }
   speakPreviewSequence(item);
 }
- 
+
 function nextPreview() {
   previewIdx++;
   renderPreview();
 }
- 
+
 function renderQuestion() {
   const ga = document.getElementById('gameArea');
   if(currentQ >= questions.length){renderWin();return;}
- 
+
   const item = questions[currentQ];
   const all = categories[currentCategory].items;
   const others = shuffle(all.filter(i=>i.greek!==item.greek)).slice(0, CHOICES-1);
   const choices = shuffle([item,...others]);
   const pct = (currentQ/questions.length)*100;
   const isUrgent = !!categories[currentCategory].urgent;
- 
+
   const safeGreek = item.greek.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
- 
+
   ga.innerHTML = `
     <div class="hud">
       <div class="score-badge">⭐ ${score}</div>
@@ -974,17 +974,17 @@ function renderQuestion() {
       ${choices.map((c,i)=>renderChoice(c, c.greek===item.greek, i)).join('')}
     </div>
   `;
- 
+
   setTimeout(()=>doSpeak(item.greek, document.getElementById('speakBtn')), 600);
 }
- 
+
 function renderChoice(item, isCorrect, idx) {
   const d = `data-correct="${isCorrect}"`;
   const safeHeb = (item.hebrew||'').replace(/'/g,"\\'");
   const hintBtn = item.hebrew
     ? `<button class="hint-btn" onclick="event.stopPropagation();speakHebrew('${safeHeb}')" title="${safeHeb}">🔊</button>`
     : '';
- 
+
   if(item.type==='color') {
     return `<div class="choice-wrap">
       <button class="choice-btn" ${d} onclick="choose(this)">
@@ -1010,7 +1010,7 @@ function renderChoice(item, isCorrect, idx) {
     </button>${hintBtn}
   </div>`;
 }
- 
+
 function choose(btn) {
   if(answered) return;
   answered = true;
@@ -1028,13 +1028,13 @@ function choose(btn) {
   if(lives<=0){setTimeout(renderGameOver,1400);return;}
   setTimeout(()=>{currentQ++;answered=false;renderQuestion();},1400);
 }
- 
+
 function showFeedback(emoji) {
   const o=document.getElementById('feedbackOverlay');
   o.innerHTML=`<div class="feedback-emoji">${emoji}</div>`;
   setTimeout(()=>o.innerHTML='',1300);
 }
- 
+
 function confetti() {
   const colors=['#f00','#0f0','#00f','#ff0','#f0f','#0ff','#ff8c00','#fff'];
   for(let i=0;i<35;i++){
@@ -1044,19 +1044,19 @@ function confetti() {
     setTimeout(()=>el.remove(),4000);
   }
 }
- 
+
 function renderWin() {
   // staggered stars row: small big huge big small
   const starSizes = ['','big','huge','big',''];
   const starsHTML = starSizes.map((cls,i)=>
     `<span class="win-star ${cls}" style="animation-delay:${0.15*i}s">⭐</span>`
   ).join('');
- 
+
   const perfectScore = (score === questions.length * 10);
   const title = perfectScore ? '🌟 מושלם! 🌟' : '🎉 כל הכבוד! 🎉';
   const greek = perfectScore ? 'Τέλεια! Είσαι πρωταθλήτρια!' : 'Μπράβο! Πολύ καλά!';
   const sub = perfectScore ? 'ענית נכון על הכול!' : `ניקוד: ${score} נקודות`;
- 
+
   document.getElementById('gameArea').innerHTML=`
     <div class="win-screen-special">
       <div class="win-stars-row">${starsHTML}</div>
@@ -1066,10 +1066,10 @@ function renderWin() {
       <div class="win-score"><span>${score}</span> נקודות &nbsp; ${'❤️'.repeat(lives)}</div>
       <button class="win-play-btn" onclick="startGame()">🔄 שחקי שוב!</button>
     </div>`;
- 
+
   // lots of confetti
   confetti(); confetti(); setTimeout(confetti, 400); setTimeout(confetti, 800);
- 
+
   // floating stars around screen
   document.querySelectorAll('.win-float-star').forEach(e=>e.remove());
   for(let i=0;i<18;i++){
@@ -1080,11 +1080,11 @@ function renderWin() {
     document.body.appendChild(s);
     setTimeout(()=>s.remove(), 10000);
   }
- 
+
   // speak congratulation
   setTimeout(()=>speak('Μπράβο! Τέλεια!','el-GR'), 800);
 }
- 
+
 function renderGameOver() {
   document.getElementById('gameArea').innerHTML=`
     <div class="end-screen">
@@ -1094,7 +1094,7 @@ function renderGameOver() {
       <button class="restart-btn" onclick="startGame()">🔄 נסי שוב!</button>
     </div>`;
 }
- 
+
 buildSplash();
 </script>
 </body>
