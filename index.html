@@ -808,8 +808,10 @@ function selectCategory(cat) {
   startGame();
 }
 
+const ttsAudio = new Audio();
+
 function goHome() {
-  speechSynthesis.cancel();
+  ttsAudio.pause();
   document.getElementById('gameUI').style.display = 'none';
   const splash = document.getElementById('splashScreen');
   splash.style.display = 'flex';
@@ -818,25 +820,19 @@ function goHome() {
   setTimeout(() => splash.style.animation = '', 10);
 }
 
-function speak(text, lang='el-GR') {
-  if(!window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang=lang; u.rate=0.72; u.pitch=1.1;
-  speechSynthesis.speak(u);
+function speak(text, lang='el') {
+  ttsAudio.pause();
+  ttsAudio.src = '/api/tts?q=' + encodeURIComponent(text) + '&tl=' + lang;
+  ttsAudio.play().catch(() => {});
 }
 
 function doSpeak(greek, btn) {
   if(btn){btn.classList.add('speaking');setTimeout(()=>btn.classList.remove('speaking'),2000);}
-  speak(greek,'el-GR');
+  speak(greek, 'el');
 }
 
 function speakHebrew(text) {
-  if(!window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'he-IL'; u.rate = 0.8; u.pitch = 1.1;
-  speechSynthesis.speak(u);
+  speak(text, 'he');
 }
 
 function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
@@ -857,7 +853,7 @@ function startGame() {
 }
 
 function startQuiz() {
-  speechSynthesis.cancel();
+  ttsAudio.pause();
   renderQuestion();
 }
 
@@ -909,21 +905,18 @@ function renderPreview() {
 }
 
 function speakPreviewSequence(item) {
-  if(!window.speechSynthesis) { revealNext(); return; }
-  speechSynthesis.cancel();
-
-  const u1 = new SpeechSynthesisUtterance(item.greek);
-  u1.lang = 'el-GR'; u1.rate = 0.72; u1.pitch = 1.1;
-
-  const u2 = new SpeechSynthesisUtterance(item.hebrew || '');
-  u2.lang = 'he-IL'; u2.rate = 0.8; u2.pitch = 1.1;
-  u2.onend = () => revealNext();
-
-  speechSynthesis.speak(u1);
-  setTimeout(() => {
-    if(item.hebrew) speechSynthesis.speak(u2);
-    else revealNext();
-  }, 1800);
+  ttsAudio.pause();
+  ttsAudio.src = '/api/tts?q=' + encodeURIComponent(item.greek) + '&tl=el';
+  ttsAudio.play().catch(() => { revealNext(); });
+  ttsAudio.onended = () => {
+    if (item.hebrew) {
+      ttsAudio.src = '/api/tts?q=' + encodeURIComponent(item.hebrew) + '&tl=he';
+      ttsAudio.play().catch(() => { revealNext(); });
+      ttsAudio.onended = () => { revealNext(); };
+    } else {
+      revealNext();
+    }
+  };
 }
 
 function revealNext() {
