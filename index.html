@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Greek for Kids 🏛️</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&family=Noto+Sans:ital,wght@0,400;0,700&subset=greek&display=swap" rel="stylesheet">
 <style>
   :root { --card-bg: rgba(255,255,255,0.93); --purple: #764ba2; --dark-purple: #4527A0; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -24,7 +24,7 @@
 
   .header { z-index: 1; text-align: center; margin-bottom: 10px; }
   .header h1 {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(1.6rem, 6vw, 3rem);
     color: white; text-shadow: 0 3px 12px rgba(0,0,0,.3); letter-spacing: 1px;
   }
@@ -57,7 +57,7 @@
   .current-cat-badge {
     background: rgba(255,255,255,.25); border: 2.5px solid rgba(255,255,255,.5);
     border-radius: 50px; padding: 10px 20px;
-    font-family: 'Fredoka One', cursive; font-size: clamp(.95rem,4vw,1.15rem);
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif; font-size: clamp(.95rem,4vw,1.15rem);
     color: white; backdrop-filter: blur(10px);
     flex: 1; text-align: center; cursor: pointer;
     transition: all .25s ease; touch-action: manipulation;
@@ -81,14 +81,14 @@
   }
   .menu-panel.open { transform: translateY(0); }
   .menu-panel h2 {
-    font-family: 'Fredoka One', cursive; color: var(--dark-purple);
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif; color: var(--dark-purple);
     font-size: 1.3rem; margin-bottom: 16px; text-align: center;
   }
   .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .menu-item {
     background: #f3f0ff; border: 2.5px solid transparent;
     border-radius: 16px; padding: 14px 10px;
-    font-family: 'Fredoka One', cursive; font-size: clamp(.85rem,3.5vw,1rem);
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif; font-size: clamp(.85rem,3.5vw,1rem);
     color: var(--dark-purple); cursor: pointer;
     transition: all .22s ease; text-align: center;
     touch-action: manipulation; line-height: 1.3;
@@ -103,7 +103,7 @@
   .hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 2px; }
   .score-badge {
     background: rgba(255,255,255,.92); border-radius: 50px;
-    padding: 6px 16px; font-family: 'Fredoka One', cursive;
+    padding: 6px 16px; font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: 1.1rem; color: var(--dark-purple); box-shadow: 0 3px 12px rgba(0,0,0,.15);
   }
   .lives { font-size: 1.5rem; letter-spacing: 2px; }
@@ -122,7 +122,7 @@
   @keyframes slideIn { from{opacity:0;transform:translateY(-24px) scale(.96)} to{opacity:1;transform:none} }
 
   .greek-word {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(2rem, 9vw, 4.5rem);
     color: var(--dark-purple); line-height: 1.1; margin-bottom: 4px;
     text-shadow: 0 2px 8px rgba(69,39,160,.18);
@@ -133,7 +133,7 @@
     background: linear-gradient(135deg, #667eea, #764ba2);
     color: white; border: none; border-radius: 50px;
     padding: clamp(10px,3vw,14px) clamp(20px,6vw,34px);
-    font-family: 'Fredoka One', cursive; font-size: clamp(.95rem,4vw,1.25rem);
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif; font-size: clamp(.95rem,4vw,1.25rem);
     cursor: pointer; transition: all .25s ease;
     box-shadow: 0 6px 20px rgba(102,126,234,.5);
     display: inline-flex; align-items: center; gap: 8px;
@@ -172,11 +172,11 @@
   .end-screen { z-index: 1; text-align: center; color: white; animation: slideIn .6s ease; padding: 20px 10px; }
   .end-screen .trophy { font-size: clamp(4rem,18vw,7rem); margin-bottom: 12px; animation: spinBounce .9s ease; }
   @keyframes spinBounce { 0%{transform:scale(0) rotate(-180deg)} 60%{transform:scale(1.25) rotate(12deg)} 100%{transform:scale(1) rotate(0)} }
-  .end-screen h2 { font-family:'Fredoka One',cursive; font-size: clamp(1.8rem,7vw,3rem); text-shadow:0 4px 16px rgba(0,0,0,.3); margin-bottom: 10px; }
+  .end-screen h2 { font-family:'Fredoka One','Noto Sans',sans-serif; font-size: clamp(1.8rem,7vw,3rem); text-shadow:0 4px 16px rgba(0,0,0,.3); margin-bottom: 10px; }
   .end-screen p { font-size: clamp(1rem,4vw,1.3rem); margin-bottom: 22px; font-weight: 700; line-height: 1.6; }
   .restart-btn {
     background: white; color: var(--purple); border: none; border-radius: 50px;
-    padding: 14px 40px; font-family:'Fredoka One',cursive;
+    padding: 14px 40px; font-family:'Fredoka One','Noto Sans',sans-serif;
     font-size: clamp(1.1rem,5vw,1.5rem); cursor: pointer;
     box-shadow: 0 8px 25px rgba(0,0,0,.2); transition: all .25s ease;
     touch-action: manipulation;
@@ -185,7 +185,7 @@
 
   .urgent-badge {
     background: #FF7043; color: white; border-radius: 50px;
-    padding: 4px 14px; font-family:'Fredoka One',cursive; font-size:.82rem;
+    padding: 4px 14px; font-family:'Fredoka One','Noto Sans',sans-serif; font-size:.82rem;
     display: inline-block; margin-bottom: 8px;
   }
 
@@ -217,14 +217,14 @@
   }
   .preview-counter {
     background: rgba(255,255,255,.9); border-radius: 50px;
-    padding: 6px 18px; font-family: 'Fredoka One', cursive;
+    padding: 6px 18px; font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: 1rem; color: var(--dark-purple);
     box-shadow: 0 3px 12px rgba(0,0,0,.15);
   }
   .skip-btn {
     background: rgba(255,255,255,.25); color: white;
     border: 2.5px solid rgba(255,255,255,.5); border-radius: 50px;
-    padding: 8px 20px; font-family: 'Fredoka One', cursive;
+    padding: 8px 20px; font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: 1rem; cursor: pointer;
     backdrop-filter: blur(8px); transition: all .2s ease;
     touch-action: manipulation;
@@ -246,7 +246,7 @@
     box-shadow: 0 8px 25px rgba(0,0,0,.2);
   }
   .preview-greek {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(2rem,8vw,4rem);
     color: var(--dark-purple); margin-bottom: 4px;
   }
@@ -262,7 +262,7 @@
     background: linear-gradient(135deg, #667eea, #764ba2);
     color: white; border: none; border-radius: 50px;
     padding: clamp(10px,3vw,14px) clamp(20px,5vw,32px);
-    font-family: 'Fredoka One', cursive; font-size: clamp(1rem,4vw,1.2rem);
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif; font-size: clamp(1rem,4vw,1.2rem);
     cursor: pointer; box-shadow: 0 6px 20px rgba(102,126,234,.5);
     display: inline-flex; align-items: center; gap: 8px;
     margin-bottom: 18px; transition: all .2s ease; touch-action: manipulation;
@@ -273,7 +273,7 @@
     display: block; width: 100%;
     background: linear-gradient(135deg, #43A047, #1B5E20);
     color: white; border: none; border-radius: 50px;
-    padding: clamp(12px,4vw,16px); font-family: 'Fredoka One', cursive;
+    padding: clamp(12px,4vw,16px); font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(1.1rem,4vw,1.4rem); cursor: pointer;
     box-shadow: 0 8px 25px rgba(67,160,71,.4);
     transition: all .25s ease; touch-action: manipulation;
@@ -307,14 +307,14 @@
   @keyframes splashOut { to{opacity:0; transform:scale(1.05)} }
 
   .splash-title {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(2.2rem,9vw,4rem);
     color: white; text-align: center;
     text-shadow: 0 4px 20px rgba(0,0,0,.3);
     margin-bottom: 4px; line-height: 1.2;
   }
   .splash-sub {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(1rem,4vw,1.4rem);
     color: rgba(255,255,255,.85); text-align: center;
     margin-bottom: 28px;
@@ -330,7 +330,7 @@
     50%      { transform: translateY(-18px) rotate(3deg); }
   }
   .splash-prompt {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     color: white; font-size: clamp(1.1rem,4vw,1.5rem);
     margin-bottom: 20px; text-align: center;
     text-shadow: 0 2px 8px rgba(0,0,0,.2);
@@ -346,7 +346,7 @@
     background: rgba(255,255,255,.2);
     border: 3px solid rgba(255,255,255,.45);
     border-radius: 22px; padding: 16px 10px;
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(.9rem,3.5vw,1.1rem);
     color: white; cursor: pointer;
     text-align: center; line-height: 1.3;
@@ -402,7 +402,7 @@
   }
 
   .win-title {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(2rem,8vw,3.5rem);
     text-shadow: 0 4px 20px rgba(0,0,0,.3);
     margin-bottom: 6px;
@@ -414,7 +414,7 @@
     100%{ opacity:1; transform: scale(1); }
   }
   .win-greek {
-    font-family: 'Fredoka One', cursive;
+    font-family: 'Fredoka One', 'Noto Sans', sans-serif;
     font-size: clamp(1.1rem,4vw,1.6rem);
     color: rgba(255,255,255,.9);
     margin-bottom: 6px;
@@ -428,7 +428,7 @@
   .win-score span { font-size: 1.5em; }
   .win-play-btn {
     background: white; color: var(--purple); border: none; border-radius: 50px;
-    padding: 14px 44px; font-family:'Fredoka One',cursive;
+    padding: 14px 44px; font-family:'Fredoka One','Noto Sans',sans-serif;
     font-size: clamp(1.1rem,5vw,1.5rem); cursor: pointer;
     box-shadow: 0 8px 30px rgba(0,0,0,.25); transition: all .25s ease;
     touch-action: manipulation;
@@ -989,7 +989,7 @@ function renderChoice(item, isCorrect, idx) {
     return `<div class="choice-wrap">
       <button class="choice-btn" ${d} onclick="choose(this)">
         <div class="emoji-choice">
-          <span style="font-family:'Fredoka One',cursive;font-size:clamp(2rem,8vw,3rem);color:#4527A0">${item.value}</span>
+          <span style="font-family:'Fredoka One','Noto Sans',sans-serif;font-size:clamp(2rem,8vw,3rem);color:#4527A0">${item.value}</span>
           <span style="font-size:.85rem">${'⭐'.repeat(Math.min(item.value,5))}${item.value>5?'…':''}</span>
         </div>
       </button>${hintBtn}
